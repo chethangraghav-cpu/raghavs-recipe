@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes: 20 moves from the design library</title>
+<style>
+  :root{
+    --paper:#f3f2ee; --ink:#17181b; --muted:#5d5c57; --line:#d3d1c9; --card:#fff; --accent:#d93a12;
+    --out:cubic-bezier(.215,.61,.355,1); --in-out:cubic-bezier(.77,0,.175,1); --pop:cubic-bezier(.34,1.56,.64,1);
+    --sans:"Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:16px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .page{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+  .page>header{display:grid;gap:20px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(40px,7vw,96px)}
+  .page h1{font-size:clamp(44px,8vw,112px);line-height:.92;letter-spacing:-.03em;font-weight:450;margin:0;text-wrap:balance}
+  .page>header p{margin:0;max-width:42ch;color:var(--muted)}
+  .recipe{border-top:1px solid var(--ink);padding:18px 0 clamp(48px,7vw,88px);display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+  .recipe h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;font-weight:500;margin:0 0 10px}
+  .recipe .about p{margin:0 0 12px;max-width:38ch;color:var(--muted)}
+  .recipe .seen{font:13px/1.5 var(--mono);color:var(--muted)}
+  .again{font:500 14px/1 var(--sans);background:none;border:1px solid var(--ink);border-radius:99px;padding:10px 14px;color:inherit;cursor:pointer}
+  .again:hover{background:var(--ink);color:var(--paper)}
+  .demo{background:var(--card);min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden;padding:28px;isolation:isolate}
+  .demo.scroll{display:block;place-items:normal;height:340px;overflow-y:auto;padding:0;overscroll-behavior:auto}
+  .demo.flush{padding:0}
+  details{margin-top:10px}
+  summary{cursor:pointer;font:13px/1 var(--mono);padding:10px 0;width:max-content}
+  pre{margin:0;background:var(--ink);color:#ebe9e2;padding:18px;overflow:auto;max-height:460px;font:13px/1.55 var(--mono);tab-size:2}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media(max-width:820px){.page>header,.recipe{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <h1>Twenty moves you can reuse</h1>
+  <p>Each one is rebuilt from scratch from something seen on the 38 sites. Open “Code” to copy it. No libraries are needed, and nothing plays by itself for visitors who ask for less motion.</p>
+</header>
+
+<section class="recipe" id="fluid">
+  <div class="about"><h2>1. Type that fits any window</h2><p>Design at 1440 × 810, then let one “design pixel” scale with the width and the height. Headlines stop overflowing on short laptops.</p><p class="seen">Seen on 13, 17, 21, 34, 36</p></div>
+  <div><div class="demo">
+<style>
+.fluid{--px:min(100vw/1440,100svh/810);margin:0;font-weight:450;text-align:center;
+  font-size:clamp(40px,calc(96*var(--px)),180px);line-height:.95;letter-spacing:-.03em}
+</style>
+<p class="fluid">Resize<br>the window</p>
+  </div></div>
+</section>
+
+<section class="recipe" id="lines">
+  <div class="about"><h2>2. Lines that rise from an edge</h2><p>Clip each line and slide its text up. Keep 80 ms between lines.</p><p class="seen">Seen on 04, 18, 19, 35, 38</p><button class="again">Play again</button></div>
+  <div><div class="demo" data-replay>
+<style>
+.rise{margin:0;font-size:clamp(32px,5vw,64px);line-height:1.02;letter-spacing:-.02em;font-weight:450}
+.rise span{display:block;overflow:clip;overflow-clip-margin:.08em}
+.rise i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n)*80ms)}
+@keyframes rise{from{transform:translateY(110%)}}
+@media(prefers-reduced-motion:reduce){.rise i{animation:none}}
+</style>
+<p class="rise"><span><i style="--n:0">Good type arrives</i></span><span><i style="--n:1">one line at a time,</i></span><span><i style="--n:2">then stays still.</i></span></p>
+  </div></div>
+</section>
+
+<section class="recipe" id="bars">
+  <div class="about"><h2>3. Bar first, words after</h2><p>A solid bar wipes across, and the words are there when it leaves.</p><p class="seen">Seen on 23</p><button class="again">Play again</button></div>
+  <div><div class="demo" data-replay>
+<style>
+.bars{margin:0;font-size:clamp(34px,5.4vw,72px);line-height:1.05;text-transform:uppercase;font-weight:450;color:#1b2c50}
+.bars span{position:relative;display:table;animation:shown 0s calc(.5s + var(--n)*.12s) both}
+.bars span::after{content:"";position:absolute;inset:0;background:#1b2c50;animation:bar 1s cubic-bezier(.77,0,.175,1) calc(var(--n)*.12s) both}
+@keyframes shown{from{color:transparent}}
+@keyframes bar{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@media(prefers-reduced-motion:reduce){.bars span,.bars span::after{animation:none}.bars span::after{display:none}}
+</style>
+<p class="bars"><span style="--n:0">Built to</span><span style="--n:1">carry weight</span></p>
+  </div></div>
+</section>
+
+<section class="recipe" id="underline">
+  <div class="about"><h2>4. Underline in from the left, out to the right</h2><p>Only the transform origin changes. Hover the links.</p><p class="seen">Seen on 02</p></div>
+  <div><div class="demo">
+<style>
+.under{display:grid;gap:18px;font-size:28px}
+.under a{text-decoration:none;position:relative;width:max-content;padding-bottom:4px}
+.under a::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.215,.61,.355,1)}
+.under a:hover::after,.under a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+</style>
+<nav class="under" aria-label="Underline demo"><a href="#underline">Selected work</a><a href="#underline">About the studio</a><a href="#underline">Contact</a></nav>
+  </div></div>
+</section>
+
+<section class="recipe" id="swap">
+  <div class="about"><h2>5. Label and arrow swap</h2><p>Two copies in a clipped box. One leaves while the other arrives.</p><p class="seen">Seen on 02, 06, 18, 34, 35</p></div>
+  <div><div class="demo">
+<style>
+.swap{display:inline-flex;gap:14px;align-items:center;background:#17181b;color:#fff;text-decoration:none;padding:16px 20px;border-radius:99px;font-size:18px;line-height:1.2}
+.swap span{display:grid;overflow:clip}
+.swap b,.swap i{grid-area:1/1;font:inherit;font-style:normal;transition:transform .5s cubic-bezier(.77,0,.175,1)}
+.swap .label i{transform:translateY(110%)} .swap .arrow i{transform:translateX(-120%)}
+.swap:hover .label b,.swap:focus-visible .label b{transform:translateY(-110%)}
+.swap:hover .arrow b,.swap:focus-visible .arrow b{transform:translateX(120%)}
+.swap:hover i,.swap:focus-visible i{transform:none}
+</style>
+<a class="swap" href="#swap"><span class="label"><b>Start a project</b><i aria-hidden="true">Start a project</i></span><span class="arrow" aria-hidden="true"><b>→</b><i>→</i></span></a>
+  </div></div>
+</section>
+
+<section class="recipe" id="hinge">
+  <div class="about"><h2>6. Hinge button</h2><p>A piece of the top border opens like a loading door.</p><p class="seen">Seen on 23</p></div>
+  <div><div class="demo">
+<style>
+.hinge{--c:#1b2c50;position:relative;padding:22px 26px;color:var(--c);text-decoration:none;text-transform:uppercase;
+  font:16px/1 ui-monospace,Menlo,monospace;border:1px solid var(--c);border-top:0;
+  background:linear-gradient(var(--c),var(--c)) left top/calc(100% - 46px) 1px no-repeat,linear-gradient(var(--c),var(--c)) right top/16px 1px no-repeat}
+.hinge::before{content:"";position:absolute;right:16px;top:0;width:30px;height:1px;background:var(--c);
+  transform-origin:left;transition:transform .5s cubic-bezier(.215,.61,.355,1)}
+.hinge:hover::before,.hinge:focus-visible::before{transform:rotate(-90deg)}
+</style>
+<a class="hinge" href="#hinge">See the spaces</a>
+  </div></div>
+</section>
+
+<section class="recipe" id="press">
+  <div class="about"><h2>7. Press-down button</h2><p>A solid lower edge gives the button height. Hover lowers it, a press flattens it.</p><p class="seen">Seen on 20</p></div>
+  <div><div class="demo">
+<style>
+.press{font-family:inherit;font-size:20px;font-weight:500;line-height:1;color:#0e0e0e;background:#ffd372;border:1.5px solid #0e0e0e;border-radius:99px;padding:18px 28px;cursor:pointer;
+  box-shadow:0 .4em 0 #0e0e0e;transition:transform .18s cubic-bezier(.215,.61,.355,1),box-shadow .18s cubic-bezier(.215,.61,.355,1)}
+.press:hover{transform:translateY(.15em);box-shadow:0 .25em 0 #0e0e0e}
+.press:active{transform:translateY(.4em);box-shadow:0 0 0 #0e0e0e}
+</style>
+<button class="press" type="button">Add to basket</button>
+  </div></div>
+</section>
+
+<section class="recipe" id="grow">
+  <div class="about"><h2>8. A picture that grows out of a sentence</h2><p>Scroll inside the frame. The words part, and the picture between them fills the view.</p><p class="seen">Seen on 13</p></div>
+  <div><div class="demo scroll" tabindex="0" aria-label="Scrolling demo">
+<style>
+.grow{height:300%}
+.grow .view{position:sticky;top:0;height:340px;overflow:hidden;display:grid;place-items:center;--p:0}
+.grow .pic{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#ffb199,#d93a12 45%,#3a1410);
+  clip-path:inset(calc(41%*(1 - var(--p))) calc(44%*(1 - var(--p))) round calc(10px*(1 - var(--p))))}
+.grow p{margin:0;padding:0 16px;display:flex;gap:17%;font-size:clamp(18px,3.4vw,44px);letter-spacing:-.02em;white-space:nowrap;width:100%;justify-content:center}
+.grow p span:first-child{transform:translateX(calc(-60vw*var(--p)))} .grow p span:last-child{transform:translateX(calc(60vw*var(--p)))}
+</style>
+<div class="grow"><div class="view"><div class="pic"></div><p><span>Chosen by</span> <span>real people</span></p></div></div>
+<script>
+{const box=document.currentScript.closest('.demo'),view=box.querySelector('.view');
+ const set=()=>view.style.setProperty('--p',Math.min(1,box.scrollTop/(box.scrollHeight-box.clientHeight)*1.15).toFixed(3));
+ box.addEventListener('scroll',set,{passive:true});set()}
+</script>
+  </div></div>
+</section>
+
+<section class="recipe" id="notch">
+  <div class="about"><h2>9. Soft notch in a photo</h2><p>Blur a few rectangles, then sharpen the alpha again. Inside corners come out as round as the outside ones.</p><p class="seen">Seen on 17</p></div>
+  <div><div class="demo">
+<style>
+.notch{width:100%;max-width:620px;display:block}
+</style>
+<svg class="notch" viewBox="0 0 620 300" role="img" aria-label="Colour panel with a rounded notch at the lower left">
+  <defs>
+    <linearGradient id="n-sky" x2="1" y2="1"><stop stop-color="#1f87ff"/><stop offset="1" stop-color="#001a66"/></linearGradient>
+    <filter id="n-goo"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
+    <mask id="n-mask"><g filter="url(#n-goo)" fill="#fff"><rect x="10" y="10" width="600" height="190"/><rect x="270" y="10" width="340" height="280"/></g></mask>
+  </defs>
+  <rect width="620" height="300" fill="url(#n-sky)" mask="url(#n-mask)"/>
+  <text x="14" y="252" font-size="30" fill="#001a66">Move to grow</text>
+</svg>
+  </div></div>
+</section>
+
+<section class="recipe" id="footprint">
+  <div class="about"><h2>10. Footprint labels</h2><p>A handful of polygons turn plain cards into a house style. Use the same shapes for the menu.</p><p class="seen">Seen on 23</p></div>
+  <div><div class="demo" style="background:#1b2c50">
+<style>
+.plans{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.plans a{width:200px;height:150px;background:#dde2e2;color:#1b2c50;text-decoration:none;text-transform:uppercase;font:14px/1 ui-monospace,Menlo,monospace;
+  display:grid;place-items:center;transition:transform .5s cubic-bezier(.215,.61,.355,1)}
+.plans a:nth-child(1){clip-path:polygon(0 0,100% 0,100% 30%,88% 30%,88% 70%,100% 70%,100% 100%,18% 100%,18% 72%,0 72%)}
+.plans a:nth-child(2){clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,36% 60%,14% 60%,0 44%)}
+.plans a:nth-child(3){clip-path:polygon(46% 0,100% 0,100% 84%,86% 100%,14% 100%,14% 78%,0 78%,0 34%,46% 34%)}
+.plans a:hover,.plans a:focus-visible{transform:rotate(-3deg) scale(1.04)}
+</style>
+<nav class="plans" aria-label="Footprint demo"><a href="#footprint">Spaces</a><a href="#footprint">Expertise</a><a href="#footprint">About</a></nav>
+  </div></div>
+</section>
+
+<section class="recipe" id="stack">
+  <div class="about"><h2>11. Cards that stack</h2><p>Scroll inside the frame. Every card sticks a little lower than the one before.</p><p class="seen">Seen on 10, 14</p></div>
+  <div><div class="demo scroll" tabindex="0" aria-label="Scrolling demo">
+<style>
+.stack{padding:24px 24px 150px;display:grid;gap:90px;justify-items:center}
+.stack article{position:sticky;top:calc(24px + var(--n)*16px);width:min(100%,420px);height:210px;padding:22px;border-radius:12px;font-size:30px;line-height:1.05;rotate:var(--r)}
+</style>
+<div class="stack">
+  <article style="--n:0;--r:-2deg;background:#8ed462">Talk to people</article>
+  <article style="--n:1;--r:1.5deg;background:#f5e211">Find the pattern</article>
+  <article style="--n:2;--r:-1deg;background:#ff8f80">Say it simply</article>
+</div>
+  </div></div>
+</section>
+
+<section class="recipe" id="window">
+  <div class="about"><h2>12. Letters filled with a picture</h2><p>Clip a background to the text and let it drift slowly.</p><p class="seen">Seen on 11, 18, 29</p></div>
+  <div><div class="demo" style="background:#17181b">
+<style>
+.window{margin:0;font-size:clamp(64px,13vw,190px);line-height:.85;font-weight:800;letter-spacing:-.05em;color:transparent;
+  /* swap this drawn scene for your own photo: url(photo.webp) */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23f6b06a'/%3E%3Ccircle cx='560' cy='150' r='90' fill='%23fff1cf'/%3E%3Cpath d='M0 260 160 130 290 240 430 90 620 260 800 170V400H0Z' fill='%23d9603b'/%3E%3Cpath d='M0 330 210 230 380 320 560 240 800 330V400H0Z' fill='%235b2a4e'/%3E%3C/svg%3E") 0 50%/170% auto;
+  -webkit-background-clip:text;background-clip:text;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.window{animation:none}}
+</style>
+<p class="window">LIVE</p>
+  </div></div>
+</section>
+
+<section class="recipe" id="twotone">
+  <div class="about"><h2>13. A logo that changes at the edge</h2><p>Scroll inside the frame. Each section holds its own copy of the fixed logo and shows only its share.</p><p class="seen">Seen on 23</p></div>
+  <div><div class="demo scroll" tabindex="0" aria-label="Scrolling demo">
+<style>
+.tone{position:relative;height:300px;clip-path:inset(0);--c:#1b2c50;background:#f5f5f5}
+.tone:nth-of-type(even){--c:#f5f5f5;background:#1b2c50}
+.tone b{position:sticky;top:120px;display:block;text-align:center;font-size:84px;line-height:100px;letter-spacing:-.05em;color:var(--c)}
+.tone .run{position:absolute;inset:-300px 0;padding-top:0}
+</style>
+<div class="tones"><section class="tone"><div class="run"><b>Studio</b></div></section><section class="tone"><div class="run"><b aria-hidden="true">Studio</b></div></section><section class="tone"><div class="run"><b aria-hidden="true">Studio</b></div></section></div>
+  </div></div>
+</section>
+
+<section class="recipe" id="breathe">
+  <div class="about"><h2>14. Breathing gradient</h2><p>Two blurred discs turn at different speeds. It costs almost nothing.</p><p class="seen">Seen on 19</p></div>
+  <div><div class="demo" style="background:#ffd34d">
+<style>
+.breathe{position:absolute;inset:-40%;filter:blur(50px);z-index:-1}
+.breathe::before,.breathe::after{content:"";position:absolute;inset:0;animation:turn 16s linear infinite}
+.breathe::before{background:radial-gradient(circle at 32% 40%,#ff4b3a 0 22%,transparent 46%)}
+.breathe::after{background:radial-gradient(circle at 66% 62%,#3a6bff 0 20%,transparent 44%);animation-duration:23s;animation-direction:reverse}
+@keyframes turn{50%{scale:1.2}to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.breathe::before,.breathe::after{animation:none}}
+</style>
+<div class="breathe"></div><p style="font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0;text-align:center">Three teams, one house</p>
+  </div></div>
+</section>
+
+<section class="recipe" id="dim">
+  <div class="about"><h2>15. Dim the neighbours</h2><p>Pointing at one item fades the rest, so the choice is clear without a box around it.</p><p class="seen">Seen on 05, 07</p></div>
+  <div><div class="demo" style="background:linear-gradient(200deg,#88a9be,#bdd9e7)">
+<style>
+.dim{display:grid;gap:6px;justify-items:start;font:300 clamp(28px,4vw,52px)/1.1 "Cormorant Garamond","Iowan Old Style",Palatino,serif;letter-spacing:.12em;text-transform:uppercase}
+.dim a{text-decoration:none;transition:opacity .4s}
+.dim:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible){opacity:.3}
+</style>
+<nav class="dim" aria-label="Dimming demo"><a href="#dim">Connection</a><a href="#dim">Hospitality</a><a href="#dim">Emotion</a></nav>
+  </div></div>
+</section>
+
+<section class="recipe" id="world">
+  <div class="about"><h2>16. One colour per product</h2><p>Set one variable. Background, button and badge all follow it.</p><p class="seen">Seen on 04, 14, 20</p></div>
+  <div><div class="demo flush">
+<style>
+.world{--c:#a48bff;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;transition:background-color .6s;background-color:color-mix(in oklab,var(--c),#0c0c0e 78%);color:#fff}
+.world strong{font-size:56px;font-weight:450;letter-spacing:-.03em;line-height:1}
+.world .badge{background:var(--c);color:#0c0c0e;padding:8px 14px;border-radius:99px;transition:background-color .6s}
+.world .dots{display:flex;gap:10px}
+.world .dots button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;background:var(--d);cursor:pointer;padding:0}
+.world .dots button[aria-pressed=true]{border-color:#fff}
+</style>
+<div class="world"><span class="badge">Edition 1 of 4</span><strong>Crew</strong>
+  <div class="dots" role="group" aria-label="Choose a product"><button aria-pressed="true" aria-label="Crew" style="--d:#a48bff"></button><button aria-pressed="false" aria-label="Online" style="--d:#f2acf2"></button><button aria-pressed="false" aria-label="Ideas" style="--d:#f9d77f"></button><button aria-pressed="false" aria-label="Scout" style="--d:#8ed462"></button></div></div>
+<script>
+{const w=document.currentScript.parentElement.querySelector('.world');
+ w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   w.style.setProperty('--c',b.style.getPropertyValue('--d'));w.querySelector('strong').textContent=b.ariaLabel;
+   w.querySelectorAll('button').forEach(o=>o.ariaPressed=String(o===b))}))}
+</script>
+  </div></div>
+</section>
+
+<section class="recipe" id="peephole">
+  <div class="about"><h2>17. Peephole that opens to full screen</h2><p>A round window shows what lies behind the cover and follows the mouse. The button, or a click anywhere, opens it; Escape closes it. Touch screens and keyboards get the same hole, waiting in one place.</p><p class="seen">Seen on 34</p></div>
+  <div><div class="demo flush">
+<style>
+/* on a real page: height:100svh */
+.peep{position:relative;width:100%;height:380px;overflow:hidden;background:#16342c;color:#fff;--x:74%;--y:62%}
+.peep h3{margin:0;padding:24px;font-size:clamp(46px,8vw,104px);line-height:.9;letter-spacing:-.03em;font-weight:450}
+.peep .scene{position:absolute;inset:0;clip-path:circle(clamp(58px,8vw,92px) at var(--x) var(--y));transition:clip-path .4s cubic-bezier(.22,1,.36,1)}
+.peep.open .scene{clip-path:circle(150% at var(--x) var(--y));transition:clip-path 1s cubic-bezier(.77,0,.175,1)}
+.peep svg{display:block;width:100%;height:100%}
+.peep button{position:absolute;left:24px;bottom:24px;font:inherit;font-weight:500;line-height:1;padding:16px 22px;border:0;border-radius:99px;background:#fff;color:#16342c;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.peep .scene,.peep.open .scene{transition:none}}
+</style>
+<div class="peep">
+  <h3>There is a<br>lake here</h3>
+  <!-- inert keeps links in the scene out of the Tab order until it is open -->
+  <div class="scene" inert>
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a lake between hills at sunrise"><path fill="#ffd9a0" d="M0 0h1200v600H0z"/><circle cx="820" cy="250" r="82" fill="#fff4d6"/><path fill="#e58a5b" d="M0 330 210 150 400 300 610 120 830 330 1010 200 1200 320v280H0z"/><path fill="#8a4a55" d="M0 390 260 290 520 380 800 300 1200 400v200H0z"/><path fill="#5fa3a8" d="M0 420h1200v180H0z"/><path fill="#fff4d6" d="M740 446h160v8H740zM770 482h100v8H770zM795 518h50v8h-50z"/><path fill="#1d2b33" d="m130 470 50-150 50 150zM225 480l38-116 38 116zM930 490l170-6-28 34H952z"/></svg>
+  </div>
+  <button type="button">Open the view</button>
+</div>
+<script>
+{const peep=document.querySelector('.peep'),scene=peep.querySelector('.scene'),button=peep.querySelector('button');
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ const isOpen=()=>peep.classList.contains('open');
+ const show=open=>{peep.classList.toggle('open',open);scene.inert=!open;
+   button.textContent=open?'Close the view':'Open the view';button.focus({preventScroll:true})};
+ const aim=(x,y)=>{peep.style.setProperty('--x',x);peep.style.setProperty('--y',y)};
+ peep.addEventListener('pointermove',e=>{
+   if(isOpen()||calm.matches||e.pointerType!=='mouse')return;
+   const b=peep.getBoundingClientRect();aim(e.clientX-b.left+'px',e.clientY-b.top+'px')});
+ peep.addEventListener('pointerleave',()=>{if(!isOpen())aim('74%','62%')});
+ peep.addEventListener('click',e=>{if(e.target===button)show(!isOpen());else if(!isOpen())show(true)});
+ peep.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())show(false)})}
+</script>
+  </div></div>
+</section>
+
+<section class="recipe" id="woven">
+  <div class="about"><h2>18. Woven page change</h2><p>Threads run down and across until they cover the page. The pages swap underneath, then the threads run on and leave. The comment at the end of the code turns it into a wipe between real pages. Draw your own pattern: the site’s belong to a culture.</p><p class="seen">Seen on 30</p></div>
+  <div><div class="demo flush">
+<style>
+.woven{position:relative;width:100%;height:380px;overflow:hidden}
+.woven article{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.woven article[hidden]{display:none}
+.woven h3{margin:0;font-size:clamp(46px,8vw,104px);line-height:.9;letter-spacing:-.03em;font-weight:450}
+.woven button{font:inherit;font-weight:500;line-height:1;padding:16px 22px;border:0;border-radius:99px;background:#17181b;color:#fff;cursor:pointer}
+.weave{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:grid;grid-template:repeat(3,2fr 1fr 3fr 1fr)/repeat(4,3fr 1fr 2fr 1fr)}
+.weave i{margin:-.5px;transition:scale .25s cubic-bezier(.215,.61,.355,1) var(--d)} /* the margin hides hairline gaps */
+.weave .down{scale:1 0;transform-origin:bottom} .weave .across{scale:0 1;transform-origin:right}
+.weave.full i{scale:1} .weave.full .down{transform-origin:top} .weave.full .across{transform-origin:left}
+</style>
+<div class="woven">
+  <article style="background:#e9dfc9"><h3 tabindex="-1">Workshop</h3><button type="button">Go to the shop</button></article>
+  <article style="background:#a9c7bd" hidden><h3 tabindex="-1">Shop</h3><button type="button">Back to the workshop</button></article>
+  <div class="weave" aria-hidden="true"></div>
+</div>
+<script>
+{const weave=document.querySelector('.weave'),pages=document.querySelectorAll('.woven article');
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ const down=['#24324a','#c8553d','#24324a','#e0a63a'],across=['#f3ead6','#24324a','#6f9a8d','#c8553d'];
+ const thread=()=>{
+   if(weave.firstChild)return;
+   for(let r=0;r<12;r++)for(let c=0;c<16;c++){
+     const i=document.createElement('i'),over=(r+c)%2;            // over, under, over …
+     i.className=over?'down':'across';i.style.background=over?down[c%4]:across[r%4];
+     i.style.setProperty('--d',(over?r/12+c%4*.1:c/16+r%4*.1)*.55+'s');weave.append(i)}
+ };
+ let busy=false;
+ const go=async()=>{
+   if(busy)return;busy=true;
+   if(!calm.matches){thread();weave.offsetWidth;weave.classList.add('full');await new Promise(done=>setTimeout(done,950))}
+   pages.forEach(p=>p.hidden=!p.hidden);
+   document.querySelector('.woven article:not([hidden]) h3').focus({preventScroll:true}); // like a real page change
+   weave.classList.remove('full');busy=false};
+ pages.forEach(p=>p.querySelector('button').addEventListener('click',go));
+ /* Between real pages: put the .weave rules, the empty .weave box and this script right after <body> on every page.
+    .weave becomes position:fixed with z-index:99, your links get class="wipe", and these lines replace "let busy" and all below:
+    if(!calm.matches){
+      weave.classList.add('full');thread();weave.offsetWidth;
+      addEventListener('pageshow',()=>weave.classList.remove('full'));
+      document.addEventListener('click',e=>{
+        const a=e.target.closest('a.wipe');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();weave.classList.add('full');setTimeout(()=>location=a.href,950)})} */
+}
+</script>
+  </div></div>
+</section>
+
+<section class="recipe" id="torn">
+  <div class="about"><h2>19. Torn paper page change</h2><p>A sheet of paper with a ragged hole. The hole jumps through six sizes until it is shut, the pages swap, and it opens again. Hard easing between the sizes makes it look cut by hand. The comment in the code turns it into a wipe between real pages.</p><p class="seen">Seen on 36</p></div>
+  <div><div class="demo flush">
+<style>
+.torn{position:relative;width:100%;height:380px;overflow:hidden;color:#fff}
+.torn article{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.torn article[hidden]{display:none}
+.torn h3{margin:0;font-size:clamp(46px,8vw,104px);line-height:.9;letter-spacing:-.03em;font-weight:450}
+.torn button{font:inherit;font-weight:500;line-height:1;padding:16px 22px;border:0;border-radius:99px;background:#fff;color:#17181b;cursor:pointer}
+.sheet{position:absolute;inset:-1px;z-index:1;pointer-events:none;filter:drop-shadow(0 2px 6px #0007)}
+.sheet i{position:absolute;inset:0;background:#fffdf7;clip-path:circle(0)} .sheet i+i{background:#e6d8bd}
+</style>
+<div class="torn">
+  <article style="background:#1f4fa8"><h3 tabindex="-1">Boats</h3><button type="button">Go to the kites</button></article>
+  <article style="background:#b8382a" hidden><h3 tabindex="-1">Kites</h3><button type="button">Back to the boats</button></article>
+  <div class="sheet" aria-hidden="true"><i></i><i></i></div>
+</div>
+<script>
+{const layers=document.querySelectorAll('.sheet i'),pages=document.querySelectorAll('.torn article');
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ const hole=size=>{                                     // 0 is shut, 1.8 lies outside the window
+   const edge=Array.from({length:36},(_,i)=>{const turn=i/18*Math.PI,far=50*size*(.91+Math.random()*.18);
+     return `${(50+far*Math.cos(turn)).toFixed(1)}% ${(50+far*Math.sin(turn)).toFixed(1)}%`});
+   return `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${edge},${edge[0]},0 0)`};
+ const tear=trim=>[1.8,1.05,.8,.5,.28,0].map(size=>({clipPath:hole(size*trim),easing:'cubic-bezier(.7,0,.2,1)'}));
+ const shapes=[tear(.96),tear(1)];                      // the white layer peeps out like torn fibres
+ const play=direction=>Promise.all([...layers].map((layer,n)=>
+   layer.animate(shapes[n],{duration:calm.matches?0:620,direction,fill:'both'}).finished));
+ let busy=false;
+ const go=async()=>{
+   if(busy)return;busy=true;
+   await play('normal');
+   pages.forEach(p=>p.hidden=!p.hidden);
+   document.querySelector('.torn article:not([hidden]) h3').focus({preventScroll:true}); // like a real page change
+   await play('reverse');busy=false};
+ pages.forEach(p=>p.querySelector('button').addEventListener('click',go));
+ /* Between real pages: put the .sheet rules, the .sheet box and this script right after <body> on every page.
+    .sheet becomes position:fixed with z-index:99, your links get class="wipe", and these lines replace "let busy" and all below:
+    play('reverse');
+    addEventListener('pageshow',e=>e.persisted&&play('reverse'));   // the Back button
+    document.addEventListener('click',async e=>{
+      const a=e.target.closest('a.wipe');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();await play('normal');location=a.href}); */
+}
+</script>
+  </div></div>
+</section>
+
+<section class="recipe" id="ring">
+  <div class="about"><h2>20. Ring that fills before the next page</h2><p>Scroll inside the frame. The last screen is held while a ring fills, then the arrow lights up. The site opens the next page by itself; here the visitor decides, and the link works at any moment.</p><p class="seen">Seen on 36</p></div>
+  <div><div class="demo scroll" tabindex="0" aria-label="Scrolling demo">
+<style>
+.story{padding:28px;font-size:28px;line-height:1.1} .story i{display:block;height:12px;margin-top:14px;background:#e2dfd6}
+/* on a real page: --view:100svh. No parent of .onward may have overflow:hidden, or the link will not stick */
+.onward{--view:340px;height:calc(var(--view)*2);background:#1c1c1c}
+.onward a{position:sticky;top:0;height:var(--view);display:grid;place-content:center;justify-items:center;gap:20px;color:#f3f2ee;text-decoration:none;
+  font-size:clamp(30px,5vw,60px);line-height:1;letter-spacing:-.02em;outline-offset:-10px}
+.onward svg{width:112px;height:112px;fill:none;stroke:currentColor;stroke-width:2}
+.onward .track{opacity:.25}
+.onward .ring{stroke-dasharray:1px;stroke-dashoffset:calc(1px - var(--p,0)*1px);transform:rotate(-90deg);transform-origin:center}
+.onward .disc{fill:#d93a12;stroke:none;scale:0;transform-origin:center;transition:scale .4s cubic-bezier(.34,1.56,.64,1)}
+.onward .ready .disc{scale:1}
+@media(prefers-reduced-motion:reduce){.onward .ring{stroke-dashoffset:0}.onward .disc{transition:none}}
+</style>
+<div class="story">The end of a page<i></i><i></i><i style="width:92%"></i><i></i><i style="width:60%"></i></div>
+<section class="onward"><a href="#ring">Next: the shop
+  <svg viewBox="0 0 112 112" aria-hidden="true"><circle class="track" cx="56" cy="56" r="54"/><circle class="ring" cx="56" cy="56" r="54" pathLength="1"/><circle class="disc" cx="56" cy="56" r="42"/><path d="M38 56h36M60 42l14 14-14 14"/></svg></a></section>
+<script>
+{const next=document.querySelector('.onward'),link=next.querySelector('a');
+ const fill=()=>{const n=next.getBoundingClientRect(),a=link.getBoundingClientRect(),p=(a.top-n.top)/(n.height-a.height);
+   link.style.setProperty('--p',p.toFixed(3));link.classList.toggle('ready',p>.99)};
+ document.addEventListener('scroll',fill,{capture:true,passive:true}); // capture: also hears a scrolling box, such as this frame
+ fill()}
+</script>
+  </div></div>
+</section>
+</main>
+
+<script>
+// Show each demo's own source, so the code on the page is always the code that runs.
+document.querySelectorAll('.demo').forEach(demo=>{
+  const source=demo.innerHTML.replace(/ style="--p:[^"]*"/,'').trim();
+  const box=document.createElement('details');
+  box.innerHTML='<summary>Code</summary><pre tabindex="0"><code></code></pre>';
+  box.querySelector('code').textContent=source;
+  demo.after(box);
+});
+document.querySelectorAll('.again').forEach(button=>button.addEventListener('click',()=>{
+  const demo=button.closest('.recipe').querySelector('[data-replay]');
+  demo.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()});
+}));
+// Play the entrance demos when they come into view, not on page load.
+const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()});seen.unobserve(e.target)}
+}),{threshold:.5});
+document.querySelectorAll('[data-replay]').forEach(d=>seen.observe(d));
+</script>
+</body>
+</html>

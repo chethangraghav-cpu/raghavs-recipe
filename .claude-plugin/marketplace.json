@@ -1,0 +1,14 @@
+{
+  "name": "raghavs-recipe",
+  "description": "Raghav's Recipe: a web design skill for Claude.",
+  "owner": {
+    "name": "Raghav"
+  },
+  "plugins": [
+    {
+      "name": "raghavs-recipe",
+      "source": "./",
+      "description": "Design knowledge from 38 standout websites: type, colour, layout, motion and 20 working effects."
+    }
+  ]
+}

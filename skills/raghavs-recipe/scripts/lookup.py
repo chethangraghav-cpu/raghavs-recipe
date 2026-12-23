@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Look things up in Raghav's Recipe: search TEXT | site NN | recipes | recipe N"""
+import json
+import re
+import sys
+from pathlib import Path
+
+REF = Path(__file__).resolve().parent.parent / "references"
+
+
+def notes():
+    return sorted((REF / "sites").glob("*.md"))
+
+
+def search(text):
+    words = text.lower().split()
+    hits = 0
+    for path in [REF / "playbook.md", *notes()]:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        found = [(n, l.strip()) for n, l in enumerate(lines, 1) if all(w in l.lower() for w in words)]
+        if found:
+            hits += len(found)
+            print(f"\n{path.relative_to(REF.parent)}")
+            for n, line in found[:4]:
+                print(f"  {n}: {line[:220]}")
+            if len(found) > 4:
+                print(f"  ... {len(found) - 4} more")
+    if not hits:
+        sys.exit(f"Nothing found for: {text}")
+
+
+def site(number):
+    nn = number.zfill(2)
+    data = json.loads((REF / "library.json").read_text(encoding="utf-8"))
+    found = next((s for s in data["sites"] if s["nn"] == nn), None)
+    if not found:
+        sys.exit("Sites run from 01 to 38.")
+    for key, value in found.items():
+        if value not in (None, [], ""):
+            print(f"{key}: {json.dumps(value, ensure_ascii=False)}")
+    print("note: " + str(next(p for p in notes() if p.name.startswith(nn)).relative_to(REF.parent)))
+
+
+def sections():
+    html = (REF / "recipes.html").read_text(encoding="utf-8")
+    return re.findall(r'<section class="recipe".*?</section>', html, re.S)
+
+
+def title(section):
+    return re.sub(r"<[^>]+>", "", re.search(r"<h2>(.*?)</h2>", section, re.S).group(1))
+
+
+def recipe(number):
+    items = sections()
+    if not number.isdigit() or not 1 <= int(number) <= len(items):
+        sys.exit(f"Recipes run from 1 to {len(items)}.")
+    print(items[int(number) - 1])
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["recipes"]:
+        print("\n".join(title(s) for s in sections()))
+    elif len(args) >= 2 and args[0] == "search":
+        search(" ".join(args[1:]))
+    elif len(args) == 2 and args[0] in ("site", "recipe"):
+        {"site": site, "recipe": recipe}[args[0]](args[1])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
