@@ -4,6 +4,7 @@ A Claude skill for building websites that don't look templated. It holds what I 
 
 - a **playbook** of what they share, with sizes, colours, free fonts and curves to start from
 - **38 site notes** on concept, type, colour, layout, motion, tech and pitfalls
+- a **guide to real subjects**: using real photos and 3D models that blend into the page and change without sticking
 - **20 effects** rebuilt from scratch, with their code
 - the **measurements** behind it all
 

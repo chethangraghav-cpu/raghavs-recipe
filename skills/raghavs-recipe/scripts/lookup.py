@@ -15,7 +15,7 @@ def notes():
 def search(text):
     words = text.lower().split()
     hits = 0
-    for path in [REF / "playbook.md", *notes()]:
+    for path in [REF / "playbook.md", REF / "real-subjects.md", *notes()]:
         lines = path.read_text(encoding="utf-8").splitlines()
         found = [(n, l.strip()) for n, l in enumerate(lines, 1) if all(w in l.lower() for w in words)]
         if found:

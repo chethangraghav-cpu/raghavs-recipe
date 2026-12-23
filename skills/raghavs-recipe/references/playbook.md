@@ -123,6 +123,8 @@ sand on beige [37]; mid-grey on cream.
 - Text arrives by line, word or letter from behind an edge. Letters can start apart and still land together [29].
 - Tie a photo to the scroll with a steep curve: a slit bursts open [30].
 - Move a frame and its photo in opposite directions: the photo stands still while it is uncovered [37].
+- An object that turns or changes as you scroll must be a real photo or 3D model, and must never jump or stick between
+  pictures. Method and code: `real-subjects.md`.
 - Smooth scrolling is usually Lenis (17 of 36) or home-made. It is optional.
 - Always answer `prefers-reduced-motion`: show the final state, stop loops, in scripts as well as CSS. Better still is a
   visible "Stop animations" button that is remembered [26]; [09] has a pause button.
@@ -177,6 +179,8 @@ folder tabs [38].
   first, animate second.
 - **Weight.** Autoplaying video takes some past 50 MB [08][19][21][31]. Use one short loop, a poster image, and nothing on
   phones. One site offers slow connections patterns instead of photos [30].
+- **Fake or sticking objects.** An object drawn in code looks cheap, and swapping photos of different objects looks like a
+  jump. Use the real thing and blend it: `real-subjects.md`.
 - **Pale text**, such as thin 10–13px grey on a mid-tone.
 - **Taking over.** One gesture = one screen only works with few screens and a visible menu. Wheeling past the end should not
   open the next page by itself [31][36].
