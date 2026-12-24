@@ -1,6 +1,6 @@
 ---
 name: raghavs-recipe
-description: Design reference drawn from a close study of 38 standout websites, with measured type sizes, palettes, easing curves, layouts, 20 working effects with code, and a note on each site. Use when designing, building, redesigning or restyling a website, landing page or portfolio, when choosing fonts, colours, layouts or motion for one, when the user wants a page to look distinctive instead of templated, when a site needs a 3D object, product or scroll-driven image change, or when they mention Raghav's Recipe or one of the studied sites.
+description: Design reference drawn from a close study of 51 standout websites, with measured type sizes, palettes, easing curves, layouts, 114 working effects with code, and a note on each site. Use when designing, building, redesigning or restyling a website, landing page or portfolio, when choosing fonts, colours, layouts or motion for one, when the user wants a page to look distinctive instead of templated, when a site needs a 3D object, product or scroll-driven image change, or when they mention Raghav's Recipe or one of the studied sites.
 ---
 
 # Raghav's Recipe
@@ -25,22 +25,25 @@ Run from this skill's folder. Needs only Python 3.
 ```bash
 python3 scripts/lookup.py search "keyhole"   # which notes mention it, with the line
 python3 scripts/lookup.py site 23            # measured fonts, sizes, colours, curves, timings
-python3 scripts/lookup.py recipes            # list the 20 effects
-python3 scripts/lookup.py recipe 6           # full code of one effect
+python3 scripts/lookup.py recipes            # list the 20 effects in recipes.html
+python3 scripts/lookup.py recipe 6           # full code of one of them
+python3 scripts/lookup.py effects            # list the 94 effects from sites 39 to 51
+python3 scripts/lookup.py effect 44.2        # one of them: how it works, key numbers, a complete page
 ```
 
 | File | Contents |
 |---|---|
 | `references/playbook.md` | What the sites share, and numbers to start from |
 | `references/real-subjects.md` | How to use real photos and 3D models, blend them into one subject and keep the motion smooth |
-| `references/site-index.md` | All 38 sites in one table |
+| `references/site-index.md` | All 51 sites in one table |
 | `references/sites/NN-*.md` | One note per site: concept, type, colour, layout, components, motion, tech, mobile, code to rebuild its ideas, pitfalls |
 | `references/recipes.html` | The 20 effects running; open in a browser to see them |
+| `references/effects/NN-*.md` | 94 more effects, one file for each of the sites 39 to 51 (42 has none). Long files: print one effect at a time with the script |
 | `references/library.json` | All measurements. Large, so query it with the script instead of reading it whole |
 
 ## Rules
 
-- **Every 3D subject must be real.** Whenever a site features an object, use a real photograph or a real 3D model of it. Never draw it in CSS, SVG, canvas or shader code. If none can be found, ask the user.
+- **Every 3D subject must be real.** Whenever a site features an object, use a real photograph or a real 3D model of it. Never draw it in CSS, SVG, canvas or shader code. If none can be found, ask the user. The shapes in the example effects are placeholders for such a subject.
 - **Every change must flow.** When the subject changes picture, colour, angle or state, it must read as one object changing: no jumps, no pauses in the scroll, no freezes. Follow `references/real-subjects.md` and measure it before finishing.
 - Do not copy a studied site's text, images, logo, fonts, source code or whole look. The code in this library is original and can be used.
 - Most fonts on these sites need a paid licence. Use the free alternatives named in the notes and playbook.
@@ -50,6 +53,8 @@ python3 scripts/lookup.py recipe 6           # full code of one effect
 ## How reliable it is
 
 - Studied in December 2026. The live sites may have changed since.
-- 36 sites were measured live. Site 07 never loaded and was studied from its code and a case study; site 05 from an archived copy.
+- 48 sites were measured live. Site 07 never loaded and was studied from its code and a case study; site 05 from an archived copy; site 42 asks automated visitors to stay out, so its note comes from published articles only.
 - Notes 10 to 27 did not get a second check, so confirm a detail there before relying on it.
+- Sites 39 to 51, except 42, were studied in more depth. Each of their notes ends with what could not be verified.
+- The effects were run in desktop Chrome, also at phone width and with reduced motion, but not in Safari, Firefox or on real phones.
 - Measurements come from a script. "Body" is the most frequent small text and is occasionally a button label.
