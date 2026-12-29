@@ -1,6 +1,6 @@
-# The 51 sites
+# The 52 sites
 
-Full note for each: `sites/NN-*.md`. Sites 39 to 51, except 42, also have a file with rebuilt effects: `effects/NN-*.md`.
+Full note for each: `sites/NN-*.md`. Sites 39 to 52, except 42, also have a file with rebuilt effects: `effects/NN-*.md`.
 
 | No. | Site | What it is | What to learn from it |
 |---|---|---|---|
@@ -55,3 +55,4 @@ Full note for each: `sites/NN-*.md`. Sites 39 to 51, except 42, also have a file
 | 49 | Totem.Earth (OFF+BRAND showcase) | one stone totem, directed by the scroll | one stone totem lit like a film still, opened by the scroll until its core glows |
 | 50 | Sovrun | web3 gaming company, one long page as a game screen | the page as a game screen, where the logo is loader, window, coin and closing picture |
 | 51 | Morningstar Ventures | investment firm with a bursting 3D ball | a cracked stone ball bursts as you scroll and closes again at the end |
+| 52 | Apple | product pages, shop and brand site | one typeface, greys and one blue for what you can press, so the product is the only loud thing on the page |
